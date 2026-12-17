@@ -22,7 +22,7 @@ variable "tfc_org" {
 }
 
 variable "tfc_project_name" {
-  description = "The name of the project to createthe workspaces in"
+  description = "The name of the project to create the workspaces in"
   default     = "learn-terraform-pipelines"
 }
 variable "tfc_admin_team_name" {
