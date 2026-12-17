@@ -35,9 +35,12 @@ resource "tfe_workspace" "consul" {
     oauth_token_id = var.vcs_oauth_token_id
   }
 
-  remote_state_consumer_ids = values(data.tfe_workspace_ids.vault.ids)
-
   queue_all_runs = false
+}
+
+resource "tfe_workspace_settings" "consul" {
+  workspace_id              = tfe_workspace.consul.id
+  remote_state_consumer_ids = values(data.tfe_workspace_ids.vault.ids)
 }
 
 # Consul Ops team should only have write access to their workspaces

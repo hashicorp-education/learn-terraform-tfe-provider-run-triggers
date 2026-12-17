@@ -35,9 +35,12 @@ resource "tfe_workspace" "k8s" {
     oauth_token_id = var.vcs_oauth_token_id
   }
 
-  remote_state_consumer_ids = values(data.tfe_workspace_ids.consul_vault.ids)
-
   queue_all_runs = false
+}
+
+resource "tfe_workspace_settings" "k8s" {
+  workspace_id              = tfe_workspace.k8s.id
+  remote_state_consumer_ids = values(data.tfe_workspace_ids.consul_vault.ids)
 }
 
 # K8s Ops team should only have write access to their workspaces
