@@ -15,7 +15,7 @@ resource "tfe_variable_set" "google_credentials" {
 
 resource "tfe_variable" "k8s_google_credentials" {
   key             = "GOOGLE_CREDENTIALS"
-  value           = file("assets/gcp-creds.json")
+  value_wo        = file("assets/gcp-creds.json")
   category        = "env"
   description     = "Key for Service account"
   sensitive       = true
